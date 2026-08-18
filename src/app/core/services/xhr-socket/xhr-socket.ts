@@ -103,7 +103,7 @@ export class XhrSocketService {
       if (!this.connectionService.connected()) {
         this.toastService.addToast(
           ToastType.ERROR,
-          this.localization.instant('opus.toast.no_connection'),
+          this.localization.instant('main.toast.no_connection'),
           '',
           undefined,
           true,

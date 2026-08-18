@@ -11,24 +11,15 @@ import {
   output,
 } from '@angular/core';
 
-import {
-  ControlValueAccessor,
-  FormsModule,
-  NG_VALUE_ACCESSOR,
-} from '@angular/forms';
+import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { SelectModule } from 'primeng/select';
 import { Localization } from '../../../../../core/services/localization/localization';
 
-
 @Component({
   selector: 'app-dropdown',
   standalone: true,
-  imports: [
-    CommonModule,
-    SelectModule,
-    FormsModule,
-  ],
+  imports: [CommonModule, SelectModule, FormsModule],
   templateUrl: './drop-down.html',
   styleUrls: ['./drop-down.scss'],
   providers: [
@@ -39,9 +30,7 @@ import { Localization } from '../../../../../core/services/localization/localiza
     },
   ],
 })
-export class DropdownComponent
-  implements ControlValueAccessor, OnInit, AfterViewInit {
-
+export class DropdownComponent implements ControlValueAccessor, OnInit, AfterViewInit {
   // =========================================================
   // Value
   // =========================================================
@@ -53,33 +42,18 @@ export class DropdownComponent
   // =========================================================
 
   readonly options = input<any[]>([]);
-
   readonly optionLabel = input('label');
-
   readonly optionValue = input('value');
-
   readonly placeholder = input('');
-
   readonly showClear = input(false);
-
   readonly disabled = input(false);
-
   readonly readonly = input(false);
-
   readonly virtualScroll = input(false);
-
   readonly itemSize = input(30);
-
   readonly useTemplate = input(false);
-
   readonly emptyMessage = input<string>();
-
   readonly emptyFilterMessage = input<string>();
-
-  readonly panelStyleClass = input('opus-dropdown-panel');
-
   readonly filter = input(true);
-
   readonly filterPlaceholder = input('');
 
   // =========================================================
@@ -142,7 +116,7 @@ export class DropdownComponent
 
   constructor(
     private readonly cdr: ChangeDetectorRef,
-    private readonly translate: Localization
+    private readonly translate: Localization,
   ) {}
 
   // =========================================================
@@ -166,7 +140,6 @@ export class DropdownComponent
   // =========================================================
 
   onDropdownChange(event: any): void {
-
     this.selectedValue = event.value;
 
     // Notify component consumer
@@ -216,26 +189,15 @@ export class DropdownComponent
   // =========================================================
 
   setTranslations(): void {
-
-    this.placeholderText =
-      this.placeholder() || ' ';
+    this.placeholderText = this.placeholder() || ' ';
 
     this.emptyMessageText =
-      this.emptyMessage() ||
-      this.translate.instant(
-        'shared.dropdown.noItems'
-      );
+      this.emptyMessage() || this.translate.instant('shared.dropdown.noItems');
 
     this.emptyFilterMessageText =
-      this.emptyFilterMessage() ||
-      this.translate.instant(
-        'shared.dropdown.noItems'
-      );
+      this.emptyFilterMessage() || this.translate.instant('shared.dropdown.noItems');
 
     this.filterPlaceholderText =
-      this.filterPlaceholder() ||
-      this.translate.instant(
-        'shared.dropdown.search'
-      );
+      this.filterPlaceholder() || this.translate.instant('shared.dropdown.search');
   }
 }

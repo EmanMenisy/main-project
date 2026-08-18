@@ -9,7 +9,7 @@ import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { tokenInterceptor } from './core/interceptors/token-interceptor';
 import { MessageService } from 'primeng/api';
-import { presest } from './theme/presest';
+import { presest } from '../assets/styles/theme/presest';
 
 export const appConfig: ApplicationConfig = {
   providers: [
