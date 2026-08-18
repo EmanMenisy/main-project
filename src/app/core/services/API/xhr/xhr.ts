@@ -129,7 +129,7 @@ export class XhrService {
   // HTTP request
   // ────────────────────────────────
 
-  public call(params: XhrOptions): Observable<unknown> {
+  public call(params: XhrOptions): Observable<any> {
     return new Observable((observer) => {
       if (!this.connectionService.connected()) {
         this.handleNoConnection(observer);

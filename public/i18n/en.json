@@ -1,0 +1,10 @@
+{
+    "shared": {
+     "dropdown": {
+      "select": "Please Select",
+      "noItems": "No items found",
+      "search": "Search"
+    }
+  
+  }
+}

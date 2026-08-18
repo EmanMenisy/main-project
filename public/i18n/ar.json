@@ -1,0 +1,9 @@
+{
+  "shared": {
+    "dropdown": {
+      "select": "اختر",
+      "noItems": "لا توجد بيانات",
+      "search": "بحث"
+    }
+  }   
+}
