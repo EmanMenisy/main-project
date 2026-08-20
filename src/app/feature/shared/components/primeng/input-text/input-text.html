@@ -3,23 +3,29 @@
     <em
       [ngClass]="prefixIcon()"
       class="mb-0 ps-2"
+      tabindex="0"
+      role="button"
       (click)="prefixMethod()()"
-      (keydown)="prefixMethod()()"
+      (keydown.enter)="prefixMethod()()"
+      (keydown.space)="prefixMethod()()"
     ></em>
   }
 
   @if (prefixText()) {
     <p
       class="text-nowrap mb-0 ps-2"
+      tabindex="0"
+      role="button"
       (click)="prefixMethod()()"
-      (keydown)="prefixMethod()()"
+      (keydown.enter)="prefixMethod()()"
+      (keydown.space)="prefixMethod()()"
     >
       {{ prefixText() }}
     </p>
   }
 
   <input
-    pInputText 
+    pInputText
     [type]="type()"
     [id]="inputId()"
     [name]="inputName()"
@@ -43,8 +49,11 @@
   @if (canClear() && value) {
     <em
       class="pi pi-times mb-0 px-4 suffix-icon"
+      tabindex="0"
+      role="button"
       (click)="removeText()"
-      (keydown)="removeText()"
+      (keydown.enter)="removeText()"
+      (keydown.space)="removeText()"
     ></em>
   }
 
@@ -52,23 +61,35 @@
     <em
       [ngClass]="suffixIcon()"
       class="mb-0 px-4 suffix-icon"
+      tabindex="0"
+      role="button"
       (click)="onSuffixIconClicked()"
+      (keydown.enter)="onSuffixIconClicked()"
+      (keydown.space)="onSuffixIconClicked()"
     ></em>
   }
 
   @if (suffixIcon() && iconType() === 'image') {
     <img
       [src]="suffixIcon()"
+      alt=""
       class="mb-0 px-4 suffix-icon"
+      tabindex="0"
+      role="button"
       (click)="onSuffixIconClicked()"
+      (keydown.enter)="onSuffixIconClicked()"
+      (keydown.space)="onSuffixIconClicked()"
     />
   }
 
   @if (suffixText()) {
     <p
       class="text-nowrap mb-0 pe-2"
+      tabindex="0"
+      role="button"
       (click)="suffixMethod()()"
-      (keydown)="suffixMethod()()"
+      (keydown.enter)="suffixMethod()()"
+      (keydown.space)="suffixMethod()()"
     >
       {{ suffixText() }}
     </p>

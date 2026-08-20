@@ -32,9 +32,7 @@ export class XhrSocketService {
     this.connection = new signalR.HubConnectionBuilder()
       .withUrl(`${environment.backendUrl}${HUB_ENDPOINT}`)
       .configureLogging(
-        environment.production
-          ? signalR.LogLevel.None
-          : signalR.LogLevel.Information,
+        environment.production ? signalR.LogLevel.None : signalR.LogLevel.Information,
       )
       .withAutomaticReconnect([0, 10000, 10000, 30000, 60000, 180000])
       .build();
@@ -99,7 +97,6 @@ export class XhrSocketService {
    */
   startSocketConnection(): Observable<boolean> {
     return new Observable((observer) => {
-      // 1. Check internet connection
       if (!this.connectionService.connected()) {
         this.toastService.addToast(
           ToastType.ERROR,
@@ -108,19 +105,43 @@ export class XhrSocketService {
           undefined,
           true,
         );
-
         observer.error('No internet connection');
         return;
       }
 
-      // 2. Already connected / connecting / reconnecting
-      if (this.connection.state !== signalR.HubConnectionState.Disconnected) {
+      // 2. Already fully connected
+      if (this.connection.state === signalR.HubConnectionState.Connected) {
         observer.next(true);
         observer.complete();
         return;
       }
 
-      // 3. Start SignalR connection
+      // 3. Currently connecting or reconnecting — wait for it instead of assuming success
+      if (
+        this.connection.state === signalR.HubConnectionState.Connecting ||
+        this.connection.state === signalR.HubConnectionState.Reconnecting
+      ) {
+        const onReconnected = () => {
+          cleanup();
+          observer.next(true);
+          observer.complete();
+        };
+
+        const onClose = (error?: Error) => {
+          cleanup();
+          observer.error(error ?? 'Connection failed');
+        };
+
+        const cleanup = () => {
+          this.connection.off('reconnected', onReconnected);
+        };
+
+        this.connection.onreconnected(onReconnected);
+        this.connection.onclose(onClose);
+        return;
+      }
+
+      // 4. Start SignalR connection (Disconnected state)
       this.connection
         .start()
         .then(() => {
@@ -129,7 +150,6 @@ export class XhrSocketService {
         })
         .catch((error: unknown) => {
           const message = error instanceof Error ? error.message : String(error);
-
           this.errorHandlerService.handleBusinessError(message);
           observer.error(error);
         });

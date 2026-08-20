@@ -130,6 +130,33 @@ export const semantic = {
         hoverColor: '{primary.400}',
         activeColor: '{primary.200}',
       },
+      navigation: {
+        item: {
+          background: 'transparent',
+          color: '{text.color}',
+          focusBackground: '{surface.100}',
+          focusColor: '{text.hoverColor}',
+          activeBackground: '{primary.50}',
+          activeColor: '{primary.700}',
+
+          icon: {
+            color: '{surface.400}',
+            focusColor: '{surface.500}',
+            activeColor: '{primary.700}',
+          },
+        },
+
+        submenuLabel: {
+          background: 'transparent',
+          color: '{text.mutedColor}',
+        },
+
+        submenuIcon: {
+          color: '{surface.400}',
+          focusColor: '{surface.500}',
+          activeColor: '{primary.700}',
+        },
+      },
       border: {
         default: '{primary.700}',
         hover: '{surface.500}',
@@ -219,6 +246,33 @@ export const semantic = {
         contrastColor: '{surface.900}',
         hoverColor: '{primary.800}',
         activeColor: '{primary.200}',
+      },
+      navigation: {
+        item: {
+          background: 'transparent',
+          color: '{text.color}',
+          focusBackground: '{surface.100}',
+          focusColor: '{text.hoverColor}',
+          activeBackground: '{primary.900}',
+          activeColor: '{primary.300}',
+
+          icon: {
+            color: '{surface.400}',
+            focusColor: '{surface.300}',
+            activeColor: '{primary.300}',
+          },
+        },
+
+        submenuLabel: {
+          background: 'transparent',
+          color: '{text.mutedColor}',
+        },
+
+        submenuIcon: {
+          color: '{surface.400}',
+          focusColor: '{surface.300}',
+          activeColor: '{primary.300}',
+        },
       },
       mask: {
         background: 'rgba(0,0,0,0.7)',

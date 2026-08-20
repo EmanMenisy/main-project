@@ -4,17 +4,22 @@ import {
   ChangeDetectorRef,
   Component,
   ContentChild,
+  DestroyRef,
   OnInit,
   TemplateRef,
   forwardRef,
+  inject,
   input,
   output,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { SelectModule } from 'primeng/select';
 import { Localization } from '../../../../../core/services/localization/localization';
+
+let nextDropdownId = 0;
 
 @Component({
   selector: 'app-dropdown',
@@ -31,6 +36,14 @@ import { Localization } from '../../../../../core/services/localization/localiza
   ],
 })
 export class DropdownComponent implements ControlValueAccessor, OnInit, AfterViewInit {
+  // =========================================================
+  // Injection
+  // =========================================================
+
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly translate = inject(Localization);
+  private readonly destroyRef = inject(DestroyRef);
+
   // =========================================================
   // Value
   // =========================================================
@@ -61,6 +74,8 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
   // =========================================================
 
   cvaDisabled = false;
+
+  readonly dropdownInputId = `app-dropdown-${nextDropdownId++}`;
 
   // =========================================================
   // Translations
@@ -111,24 +126,18 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
   onTouched = (): void => {};
 
   // =========================================================
-  // Constructor
-  // =========================================================
-
-  constructor(
-    private readonly cdr: ChangeDetectorRef,
-    private readonly translate: Localization,
-  ) {}
-
-  // =========================================================
   // Lifecycle
   // =========================================================
 
   ngOnInit(): void {
     this.setTranslations();
 
-    this.translate.onLangChange().subscribe(() => {
-      this.setTranslations();
-    });
+    this.translate
+      .onLangChange()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.setTranslations();
+      });
   }
 
   ngAfterViewInit(): void {
