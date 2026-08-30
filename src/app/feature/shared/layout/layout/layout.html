@@ -1,0 +1,25 @@
+<div class="app-layout">
+  @if (isSidebarOpen()) {
+    <div
+      class="sidebar-backdrop"
+      (click)="toggleSidebar()">
+    </div>
+  }
+
+  <app-sidebar
+    [isOpen]="isSidebarOpen()"
+    (toggle)="toggleSidebar()">
+  </app-sidebar>
+
+  <div class="main-wrapper">
+    <app-header></app-header>
+
+    <main class="main-content">
+      @if (headerConfig()) {
+        <app-sub-header [config]="headerConfig()"></app-sub-header>
+      }
+
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

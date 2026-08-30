@@ -1,12 +1,12 @@
-import { inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { FeatureService } from '../features/features';
 import { Module } from '../../models/interface/user-access';
 
 @Injectable({
   providedIn: 'root',
 })
-export class UserAccess {
-   private readonly featureService = inject(FeatureService);
+export class UserAccessService {
+  private readonly featureService = inject(FeatureService);
 
   /**
    * The required order of modules in the application.

@@ -1,59 +1,32 @@
-<div class="hexa-input-text" [class.hasError]="hasError()" hexaRtl>
-  @if (prefixIcon()) {
-    <em
-      [ngClass]="prefixIcon()"
-      class="mb-0 ps-2"
-      tabindex="0"
-      role="button"
-      (click)="prefixMethod()()"
-      (keydown.enter)="prefixMethod()()"
-      (keydown.space)="prefixMethod()()"
-    ></em>
+<div>
+  @if (prefixIcon() || prefixText()) {
+    <p-iconfield>
+      @if (prefixIcon()) {
+        <p-inputicon
+          [ngClass]="prefixIcon()"
+          (click)="prefixMethod()()"
+        />
+      }
+
+      @if (prefixText()) {
+        <p-inputicon>
+          <span (click)="prefixMethod()()">
+            {{ prefixText() }}
+          </span>
+        </p-inputicon>
+      }
+
+      <ng-container *ngTemplateOutlet="inputTemplate"></ng-container>
+
+    </p-iconfield>
+  } @else {
+    <ng-container *ngTemplateOutlet="inputTemplate"></ng-container>
   }
 
-  @if (prefixText()) {
-    <p
-      class="text-nowrap mb-0 ps-2"
-      tabindex="0"
-      role="button"
-      (click)="prefixMethod()()"
-      (keydown.enter)="prefixMethod()()"
-      (keydown.space)="prefixMethod()()"
-    >
-      {{ prefixText() }}
-    </p>
-  }
-
-  <input
-    pInputText
-    [type]="type()"
-    [id]="inputId()"
-    [name]="inputName()"
-    [(ngModel)]="value"
-    [placeholder]="placeholder()"
-    [required]="required()"
-    [autocomplete]="autoComplete() ? 'on' : 'new-password'"
-    [disabled]="disabled"
-    [readonly]="readonly()"
-    [hidden]="hidden()"
-    [maxlength]="maxlength()"
-    [class.noBorder]="withoutBorder()"
-    [class.hasError]="hasError()"
-    [class.paddingEnd]="suffixIcon() || suffixText() || (canClear() && value)"
-    [class.paddingStart]="prefixIcon() || prefixText()"
-    (input)="emitInputTextValue($event)"
-    (blur)="onBlur()"
-    (keydown.enter)="onEnter()"
-  />
-
-  @if (canClear() && value) {
+  @if (canClear() && displayValue && !disabledState) {
     <em
       class="pi pi-times mb-0 px-4 suffix-icon"
-      tabindex="0"
-      role="button"
       (click)="removeText()"
-      (keydown.enter)="removeText()"
-      (keydown.space)="removeText()"
     ></em>
   }
 
@@ -61,37 +34,52 @@
     <em
       [ngClass]="suffixIcon()"
       class="mb-0 px-4 suffix-icon"
-      tabindex="0"
-      role="button"
       (click)="onSuffixIconClicked()"
-      (keydown.enter)="onSuffixIconClicked()"
-      (keydown.space)="onSuffixIconClicked()"
     ></em>
   }
 
   @if (suffixIcon() && iconType() === 'image') {
     <img
       [src]="suffixIcon()"
-      alt=""
       class="mb-0 px-4 suffix-icon"
-      tabindex="0"
-      role="button"
       (click)="onSuffixIconClicked()"
-      (keydown.enter)="onSuffixIconClicked()"
-      (keydown.space)="onSuffixIconClicked()"
     />
   }
 
   @if (suffixText()) {
     <p
       class="text-nowrap mb-0 pe-2"
-      tabindex="0"
-      role="button"
       (click)="suffixMethod()()"
-      (keydown.enter)="suffixMethod()()"
-      (keydown.space)="suffixMethod()()"
     >
       {{ suffixText() }}
     </p>
   }
 </div>
+
+<ng-template #inputTemplate>
+  <input
+    pInputText
+    [type]="type()"
+    [id]="inputId()"
+    [name]="inputName()"
+    [value]="displayValue"
+    [placeholder]="placeholder()"
+    [required]="required()"
+    [autocomplete]="autoComplete() ? 'on' : 'new-password'"
+    [disabled]="disabledState"
+    [readonly]="readonly()"
+    [hidden]="hidden()"
+    [attr.maxlength]="maxLength()"
+    [class.noBorder]="withoutBorder()"
+    [invalid]="hasError()"
+    [class.paddingEnd]="
+      suffixIcon() ||
+      suffixText() ||
+      (canClear() && displayValue)
+    "
+    class="w-100"
+    (input)="emitInputTextValue($event)"
+    (blur)="onBlur()"
+    (keydown.enter)="onEnter()"
+  />
+</ng-template>

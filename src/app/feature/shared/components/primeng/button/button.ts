@@ -13,7 +13,7 @@ import type { ButtonSeverity } from 'primeng/button';
 export class ButtonComponent {
   icon = input<string>();
   type = input<'submit' | 'button'>('button');
-  iconPos = input<'right' | 'left'>('left');
+  iconPos = input<'right' | 'left' |'center'>('left');
   isSortingApplied = input<boolean>(false);
   label = input<string>();
   styleClass = input<string>();

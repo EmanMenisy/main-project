@@ -1,0 +1,15 @@
+<header class="header">
+
+  <div class="search-box">
+    <app-input-text prefixIcon="pi pi-search" [placeholder]="'Quick Search'"></app-input-text>
+  </div>
+
+  <div class="header-actions">
+    <app-button label="Create" [icon]="'pi pi-plus'" [iconPos]="'left'"></app-button>
+    <app-button  [severity]="'secondary'" [label]="currentLang() === 'en' ? 'ع' : 'En'" [icon]="'pi pi-language'" [iconPos]="'left'" (clicked)="toggleLanguage()"></app-button>
+    <app-button  [severity]="'secondary'" [icon]="isDarkMode ? 'pi pi-sun':'pi pi-moon'" [iconPos]="'center'"></app-button>
+    <app-button  [severity]="'secondary'" [icon]=" 'pi pi-comments'" [iconPos]="'center'"></app-button>
+
+  </div>
+
+</header>

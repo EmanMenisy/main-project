@@ -1,5 +1,6 @@
 <p-multiSelect
-  [(ngModel)]="selectedValues"
+  class="opus-multi-select w-100"
+  [ngModel]="selectedValues()"
   [options]="options()"
   [optionLabel]="optionLabel()"
   [optionValue]="optionValue()"
@@ -19,7 +20,7 @@
   [resetFilterOnHide]="!serverSideFiltering()"
   inputId="multiSelectInputId"
   appendTo="body"
-  (ngModelChange)="onMultiSelectChange()"
+  (ngModelChange)="onMultiSelectChange($event)"
   (onClear)="onClear()"
   (onPanelShow)="multiSelectShown.emit()"
   (onPanelHide)="multiSelectHidden.emit()"

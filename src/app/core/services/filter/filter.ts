@@ -6,7 +6,9 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
   providedIn: 'root'
 })
 export class FilterService {
+
   constructor(private readonly router: Router, private readonly route: ActivatedRoute) { }
+
   mapQueryParamsToFilters<T extends Record<string, any>>(params: Params, defaults: T): T {
     const result: Partial<T> = {};
 

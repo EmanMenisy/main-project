@@ -1,30 +1,36 @@
-import { CommonModule } from '@angular/common';
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
   Component,
   ContentChild,
   DestroyRef,
-  OnInit,
   TemplateRef,
   forwardRef,
   inject,
   input,
+  model,
   output,
 } from '@angular/core';
+
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  ControlValueAccessor,
+  FormsModule,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
 
+import { CommonModule } from '@angular/common';
 import { SelectModule } from 'primeng/select';
-import { Localization } from '../../../../../core/services/localization/localization';
 
-let nextDropdownId = 0;
+import { Localization } from '../../../../../core/services/localization/localization';
 
 @Component({
   selector: 'app-dropdown',
   standalone: true,
-  imports: [CommonModule, SelectModule, FormsModule],
+  imports: [
+    CommonModule,
+    SelectModule,
+    FormsModule,
+  ],
   templateUrl: './drop-down.html',
   styleUrls: ['./drop-down.scss'],
   providers: [
@@ -35,53 +41,78 @@ let nextDropdownId = 0;
     },
   ],
 })
-export class DropdownComponent implements ControlValueAccessor, OnInit, AfterViewInit {
-  // =========================================================
-  // Injection
-  // =========================================================
-
-  private readonly cdr = inject(ChangeDetectorRef);
-  private readonly translate = inject(Localization);
-  private readonly destroyRef = inject(DestroyRef);
+export class DropdownComponent implements ControlValueAccessor {
 
   // =========================================================
-  // Value
+  // VALUE
   // =========================================================
 
-  selectedValue: any = null;
+  /**
+   * Used when the dropdown is used without Reactive Forms.
+   *
+   * Example:
+   *
+   * [(selectedValue)]="selectedRoleId"
+   *
+   * or:
+   *
+   * [selectedValue]="selectedRoleId()"
+   */
+  readonly selectedValue = model<any>(null);
 
   // =========================================================
-  // Inputs
+  // INPUTS
   // =========================================================
 
   readonly options = input<any[]>([]);
+
   readonly optionLabel = input('label');
+
   readonly optionValue = input('value');
+
+  /**
+   * Placeholder comes directly from the parent.
+   *
+   * Example:
+   *
+   * [placeholder]="'employee.personal_info.gender_placeholder' | translate"
+   */
   readonly placeholder = input('');
+
   readonly showClear = input(false);
+
   readonly disabled = input(false);
+
   readonly readonly = input(false);
+
   readonly virtualScroll = input(false);
+
   readonly itemSize = input(30);
+
   readonly useTemplate = input(false);
+
   readonly emptyMessage = input<string>();
+
   readonly emptyFilterMessage = input<string>();
+
+  readonly panelStyleClass = input('opus-dropdown-panel');
+
   readonly filter = input(true);
+
   readonly filterPlaceholder = input('');
 
   // =========================================================
-  // Internal State
+  // CONTROL VALUE ACCESSOR STATE
   // =========================================================
 
+  /**
+   * Disabled state coming from Angular Reactive Forms.
+   */
   cvaDisabled = false;
 
-  readonly dropdownInputId = `app-dropdown-${nextDropdownId++}`;
-
   // =========================================================
-  // Translations
+  // TRANSLATIONS
   // =========================================================
-
-  placeholderText = '';
 
   emptyMessageText = '';
 
@@ -90,13 +121,13 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
   filterPlaceholderText = '';
 
   // =========================================================
-  // Icon
+  // ICON
   // =========================================================
 
   dropdownIcon = 'pi pi-chevron-down';
 
   // =========================================================
-  // Templates
+  // TEMPLATES
   // =========================================================
 
   @ContentChild('optionTemplate')
@@ -106,9 +137,12 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
   SelectedOptionTemplateOutlet?: TemplateRef<any>;
 
   // =========================================================
-  // Outputs
+  // OUTPUTS
   // =========================================================
 
+  /**
+   * Emits whenever the user changes the dropdown value.
+   */
   readonly dropdownChanged = output<any>();
 
   readonly dropdownShown = output<void>();
@@ -118,15 +152,25 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
   readonly dropdownScrolled = output<string>();
 
   // =========================================================
-  // CVA
+  // CONTROL VALUE ACCESSOR
   // =========================================================
 
-  onChange = (value: any): void => {};
+  private onChange: (value: any) => void = () => {};
 
-  onTouched = (): void => {};
+  private onTouched: () => void = () => {};
 
   // =========================================================
-  // Lifecycle
+  // SERVICES
+  // =========================================================
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor(
+    private readonly translate: Localization
+  ) {}
+
+  // =========================================================
+  // LIFECYCLE
   // =========================================================
 
   ngOnInit(): void {
@@ -140,26 +184,29 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
       });
   }
 
-  ngAfterViewInit(): void {
-    this.cdr.detectChanges();
-  }
-
   // =========================================================
-  // Dropdown Events
+  // DROPDOWN CHANGE
   // =========================================================
 
   onDropdownChange(event: any): void {
-    this.selectedValue = event.value;
+    const value = event?.value;
 
-    // Notify component consumer
-    this.dropdownChanged.emit(this.selectedValue);
+    // Update model()
+    this.selectedValue.set(value);
 
-    // Notify Angular Forms
-    this.onChange(this.selectedValue);
+    // Notify Reactive Forms
+    this.onChange(value);
 
     // Mark as touched
     this.onTouched();
+
+    // Notify parent
+    this.dropdownChanged.emit(value);
   }
+
+  // =========================================================
+  // DROPDOWN SHOW / HIDE
+  // =========================================================
 
   onDropdownShow(): void {
     this.dropdownIcon = 'pi pi-chevron-up';
@@ -174,39 +221,59 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, AfterVie
   }
 
   // =========================================================
-  // ControlValueAccessor
+  // CONTROL VALUE ACCESSOR
   // =========================================================
 
+  /**
+   * Called by Angular Forms when the value
+   * changes from outside the component.
+   */
   writeValue(value: any): void {
-    this.selectedValue = value;
+    this.selectedValue.set(value);
   }
 
-  registerOnChange(fn: any): void {
+  /**
+   * Register Angular Forms change callback.
+   */
+  registerOnChange(fn: (value: any) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  /**
+   * Register Angular Forms touched callback.
+   */
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
+  /**
+   * Called by Angular Forms when:
+   *
+   * formControl.disable()
+   *
+   * or:
+   *
+   * formControl.enable()
+   */
   setDisabledState(isDisabled: boolean): void {
     this.cvaDisabled = isDisabled;
   }
 
   // =========================================================
-  // Translation
+  // TRANSLATIONS
   // =========================================================
 
   setTranslations(): void {
-    this.placeholderText = this.placeholder() || ' ';
-
     this.emptyMessageText =
-      this.emptyMessage() || this.translate.instant('shared.dropdown.noItems');
+      this.emptyMessage() ||
+      this.translate.instant('shared.dropdown.noItems');
 
     this.emptyFilterMessageText =
-      this.emptyFilterMessage() || this.translate.instant('shared.dropdown.noItems');
+      this.emptyFilterMessage() ||
+      this.translate.instant('shared.dropdown.noItems');
 
     this.filterPlaceholderText =
-      this.filterPlaceholder() || this.translate.instant('shared.dropdown.search');
+      this.filterPlaceholder() ||
+      this.translate.instant('shared.dropdown.search');
   }
 }
